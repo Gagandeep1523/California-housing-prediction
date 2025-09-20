@@ -1,0 +1,59 @@
+California Housing Price Prediction:
+📌 Overview
+This project explores regression modeling on the California housing dataset, which contains over 20,000 entries of real estate data. The goal is to predict median house prices using various features such aas:
+
+MedInc,HouseAge,AveRooms,AveBedrms,Population,AveOccup,Latitude,Longitude,Target
+where as target as label
+
+Two models were implemented and compared:
+- XGBoost Regressor: Achieved an R² score of 0.94
+- Support Vector Regressor (SVR): Achieved an R² score of 0.77 after feature scaling
+
+📊 Dataset
+- Source: California Housing Dataset
+- Size: ~20,000 entries
+- Features:
+- Median income
+- House age
+- Average rooms
+- Population
+- Latitude & Longitude
+- Median house value (target)
+
+🧠 Models Used
+✅ XGBoost Regressor
+- High-performance gradient boosting model
+- Handles non-linear relationships and feature interactions well
+- R² Score: 0.94
+✅ Support Vector Regressor (SVR)
+- Kernel-based model sensitive to feature scaling
+- Used StandardScaler for preprocessing
+- R² Score: 0.77
+
+🔍 Evaluation Metrics
+- R² Score: Measures how well the model explains variance in the target
+- Mean Squared Error (MSE): Used for additional validation
+- Visualizations: Scatter plots and residual analysis included
+
+🛠 Technologies
+- Python
+- scikit-learn
+- XGBoost
+- Support vector regressor(SVR)
+- NumPy & Pandas
+- Matplotlib & Seaborn
+
+
+Exploratory Data Analysis (EDA)
+Before modeling, I performed thorough EDA to understand the dataset:
+- Scatter plots: Visualized relationships between features and target variable (e.g., median income vs house value)
+- Correlation matrix: Identified which features had the strongest linear relationships with the target
+- Distribution analysis: Checked for skewness and outliers
+These visualizations helped guide feature selection and model expectations.
+
+⚠️ Model Limitations & Insights
+🔹 Support Vector Regressor (SVR)
+- SVR is highly sensitive to feature scaling, especially with RBF kernels.
+- Without scaling, SVR performed poorly on this dataset.
+- After applying StandardScaler, performance improved significantly (R² score rose to 0.80).
+- This highlights a key drawback: SVR requires careful preprocessing, unlike tree-based models like XGBoost which are more robust to raw feature scales.
